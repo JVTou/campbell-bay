@@ -2,15 +2,20 @@ import React, { useState } from "react";
 import TabIcon from "../assets/logo/Tab-Icon.png?w=80&format=webp&as=url";
 
 const links = [
-  { name: "Home", href: "#home" },
-  { name: "About", href: "#aboutus" },
-  { name: "Services", href: "#services" },
-  { name: "Contact", href: "#contactus" },
+  { name: "Home", href: "/#home" },
+  { name: "About", href: "/#aboutus" },
+  { name: "Services", href: "/#services" },
+  { name: "Contact", href: "/#contactus" },
 ];
 
 const NavBar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [active, setActive] = useState("Home");
+  const [active, setActive] = useState(() =>
+    typeof window !== "undefined" &&
+      window.location.pathname.replace(/\/+$/, "") === "/sms-policy"
+      ? ""
+      : "Home"
+  );
 
   const handleToggle = () => setIsOpen((prev) => !prev);
   const handleClick = (name) => setActive(name);
@@ -20,26 +25,26 @@ const NavBar = () => {
       <div className="w-full bg-[#2f435b] text-white">
         <div className="max-w-screen-xl mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex-1" />
-          <a href="#home" className="flex items-center justify-center space-x-3">
-            <img src={TabIcon} className="h-14 w-14 md:h-20 md:w-20" alt="Campbell Bay Electric Logo" />
-            <span className="hidden md:inline-block text-3xl font-semibold font-merriweather tracking-wide">Campbell Bay Electric</span>
-          </a>
-          <div className="hidden md:flex items-center gap-2 flex-1 justify-end">
-          <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="text-base-400 mx-2 h-6 w-6 flex-shrink-0"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-                    />
-                  </svg>            <a href="tel:14088914470" className="font-merriweather text-sm">(408) 891-4470</a>
-          </div>
+            <a href="/#home" className="flex items-center justify-center space-x-3">
+              <img src={TabIcon} className="h-14 w-14 md:h-20 md:w-20" alt="Campbell Bay Electric Logo" />
+              <span className="hidden md:inline-block text-3xl font-semibold font-merriweather tracking-wide">Campbell Bay Electric</span>
+            </a>
+            <div className="hidden md:flex items-center gap-2 flex-1 justify-end">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="text-base-400 mx-2 h-6 w-6 flex-shrink-0"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                />
+              </svg>            <a href="tel:14088914470" className="font-merriweather text-sm">(408) 891-4470</a>
+            </div>
         </div>
       </div>
       <div className="w-full bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-600">
@@ -65,11 +70,10 @@ const NavBar = () => {
                   <a
                     href={link.href}
                     onClick={() => handleClick(link.name)}
-                  className={`block py-2 px-3 rounded-sm md:px-3 md:py-2 md:p-0 font-sans font-semibold tracking-wide uppercase text-base md:text-lg transition-colors ${
-                      active === link.name
+                    className={`block py-2 px-3 rounded-sm md:px-3 md:py-2 md:p-0 font-sans font-semibold tracking-wide uppercase text-base md:text-lg transition-colors ${active === link.name
                         ? "text-white bg-blue-700 md:bg-transparent md:text-blue-700 md:dark:text-blue-500"
                         : "text-gray-900 hover:bg-gray-100 md:hover:bg-gray-100 md:hover:text-blue-700 dark:text-white dark:hover:bg-gray-700 md:dark:hover:bg-gray-800 dark:hover:text-white"
-                    }`}
+                      }`}
                     aria-current={active === link.name ? "page" : undefined}
                   >
                     {link.name}
